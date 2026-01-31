@@ -1,3 +1,6 @@
+volumes:
+  dial-data:
+
 services:
   themes:
     image: epam/ai-dial-chat-themes:development
@@ -57,9 +60,9 @@ services:
       - redis
     volumes:
       - ./settings:/opt/settings
-      - ${DIAL_DIR:-.}/core:/opt/config
-      - ${DIAL_DIR:-.}/core-logs/:/app/log
-      - ${DIAL_DIR:-.}/core-data/:/app/data
+      - ./core:/opt/config
+      - dial-data:/core-logs/:/app/log
+      - dial-data:/core-data/:/app/data
 
   adapter-dial:
     image: epam/ai-dial-adapter-dial:development
